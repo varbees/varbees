@@ -475,7 +475,7 @@
    0,
    0,
    0,
-   0
+   2
   ]
  ],
  "months": [
@@ -528,11 +528,11 @@
    "oct"
   ]
  ],
- "total": 2122,
- "active_days": 168,
+ "total": 1992,
+ "active_days": 169,
  "best_week": 230,
  "current_streak": 0,
- "longest_streak": 43,
+ "longest_streak": 44,
  "weekly": [
   15,
   47,
@@ -586,7 +586,7 @@
   47,
   230,
   196,
-  0
+  2
  ],
  "public_repos": 43
 }
