@@ -259,10 +259,10 @@ def main() -> None:
         T = palette
         sfx = f"-{theme}"
         (OUT / f"header{sfx}.svg").write_text(
-            banner("harshavardhan beesabathina", "systems and agent infrastructure · tirupati, india")
+            banner("harshavardhan beesabathina", "runs a transport desk · builds the software it runs on · tirupati, india")
         )
         (OUT / f"header-antharmaya{sfx}.svg").write_text(
-            banner("antharmaya labs", "agent and systems infrastructure · india")
+            banner("antharmaya labs", "software for work off the grid · india")
         )
         for name in ("about", "stack", "projects", "stats"):
             (OUT / f"s-{name}{sfx}.svg").write_text(section(name))

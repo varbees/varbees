@@ -3,67 +3,53 @@
   <img src="https://raw.githubusercontent.com/varbees/varbees/main/assets/header-light.svg" alt="harshavardhan beesabathina — contributions in the last year" width="100%">
 </picture>
 
-[antharmaya.com](https://antharmaya.com) · [linkedin](https://linkedin.com/in/varbees) · [email](mailto:harshavar968@gmail.com)
+[antharmaya.com](https://antharmaya.com) · [x](https://x.com/varbees) · [linkedin](https://linkedin.com/in/varbees) · [email](mailto:harshavar968@gmail.com)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/varbees/varbees/main/assets/s-about-dark.svg">
   <img src="https://raw.githubusercontent.com/varbees/varbees/main/assets/s-about-light.svg" alt="about" width="100%">
 </picture>
 
-> Self-taught into systems from the web side. Small tools that do one thing
-> completely, over frameworks that do everything badly.
+> I run a lorry-placement desk in Andhra and build the software it runs on.
 
-I direct a multi-agent workforce to build software, and I review what it writes
-against what actually runs. Most of the work below is about the same question:
-what an AI agent is allowed to do, and how you check what it did.
-
-Right now that is **deedroll**: before you install an MCP server, it reads what
-the server's code actually does and compares it with what the listing claims,
-without ever running it.
+Most of what I build answers one question: does it still work where the work
+happens? A lorry yard with no signal, a PDF typed in an old Telugu font, a bill
+that lives in a WhatsApp chat. I build with AI agents and check what they write
+against what actually runs, on my own business first.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/varbees/varbees/main/assets/s-stack-dark.svg">
   <img src="https://raw.githubusercontent.com/varbees/varbees/main/assets/s-stack-light.svg" alt="stack" width="100%">
 </picture>
 
-rust  go  typescript  python  postgres  linux  cgroups  systemd  mcp
-next.js  react  webgpu  cloudflare workers  docker
+kotlin  android  typescript  react  cloudflare workers  d1  sqlite
+rust  python  go  pdf internals  ocr
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/varbees/varbees/main/assets/s-projects-dark.svg">
   <img src="https://raw.githubusercontent.com/varbees/varbees/main/assets/s-projects-light.svg" alt="projects" width="100%">
 </picture>
 
-[**deedroll**](https://deedroll.antharmaya.com) · javascript, mcp
-Checks an MCP server's code against its listing and cites the file and line for
-every difference. Runs in the browser; nothing is installed or executed.
-Locally: `git clone https://github.com/antharmaya/deedroll && node deedroll/bin/deedroll.js --installed`.
+**Yaana** · kotlin, typescript, cloudflare · private, in daily use
+Operations for a transport business: trips, bills, owner payments, slips with a
+UPI QR. The Android app works with no signal and syncs when it comes back. It
+runs our desk every day.
 
-[**siphon**](https://github.com/antharmaya/siphon) · python
-One sink for any download: video from 1,700+ sites, image posts, and `blob:`
-video. CLI, browser button, queue. `curl -fsSL https://raw.githubusercontent.com/antharmaya/siphon/master/install.sh | sh`
+**Vraya** · rust, python · private
+A PDF editor for Indian scripts. Edits text in the document's own font, and
+turns old-font Hindi, Bengali, Tamil, Malayalam and Telugu PDFs into Unicode.
 
-[**rateguard**](https://github.com/varbees/rateguard) · go, node, python
-Flight controls for AI agents: token budgets, loop kills and circuit breakers,
-in-process, no proxy. `npm install @varbees/rateguard-node` ·
-`pip install varbees-rateguard` · `go get github.com/varbees/rateguard/packages/sdk-go`
+**sync engine** · kotlin, typescript, cloudflare · being extracted
+The offline sync under Yaana, as its own library: an outbox on the phone, a
+change log in D1, conflicts instead of silent overwrites. Open source soon.
 
-[**memory bridge**](https://github.com/antharmaya/mem-bridge) · python, mcp
-Every coding agent starts each task blind. Finds the conversations already on
-your disk and gives them one shared, searchable memory.
-`curl -fsSL https://antharmaya.com/memory-bridge/install.sh | bash`
-
-[**council of hats**](https://github.com/antharmaya/council-of-hats) · python
-Deterministic multi-perspective decision review for agents, no LLM in the
-decision path. `curl -fsSL https://raw.githubusercontent.com/antharmaya/council-of-hats/v0.2.1/install.sh | bash`
-
-[**token cost**](https://antharmaya.com/tools/token-cost) · typescript
-Prices a whole agent run, not one request: context regrowth, prompt caching,
-thinking tokens. `npm i @antharmaya/tokencost`
-
-[**stallwatch**](https://github.com/varbees/stallwatch) · rust · shipped, archived
-Names the systemd unit, then the process, that froze your machine. Finished at
-v0.2.2 and archived on 2026-10-01. `cargo install stallwatch`
+Earlier, tools for people who run AI agents:
+[deedroll](https://github.com/antharmaya/deedroll) (what an MCP server's code really does) ·
+[rateguard](https://github.com/varbees/rateguard) (token budgets and loop kills) ·
+[token cost](https://github.com/antharmaya/tokencost) (price a whole agent run) ·
+[siphon](https://github.com/antharmaya/siphon) (one sink for downloads) ·
+[memory bridge](https://github.com/antharmaya/mem-bridge) ·
+[stallwatch](https://github.com/varbees/stallwatch) (archived)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/varbees/varbees/main/assets/s-stats-dark.svg">
