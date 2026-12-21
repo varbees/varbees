@@ -10,12 +10,12 @@
   <img src="https://raw.githubusercontent.com/varbees/varbees/main/assets/s-about-light.svg" alt="about" width="100%">
 </picture>
 
-> I run a lorry-placement desk in Andhra and build the software it runs on.
+> I build software that works where the work happens.
 
-Most of what I build answers one question: does it still work where the work
-happens? A lorry yard with no signal, a PDF typed in an old Telugu font, a bill
-that lives in a WhatsApp chat. I build with AI agents and check what they write
-against what actually runs, on my own business first.
+Most of what I build answers one question: does it still work out there? A
+field with no signal, a PDF typed in an old Telugu font, a bill that lives in a
+WhatsApp chat. I build with AI agents and check what they write against what
+actually runs, and I use my own tools every day before anyone else sees them.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/varbees/varbees/main/assets/s-stack-dark.svg">
@@ -30,18 +30,14 @@ rust  python  go  pdf internals  ocr
   <img src="https://raw.githubusercontent.com/varbees/varbees/main/assets/s-projects-light.svg" alt="projects" width="100%">
 </picture>
 
-**Yaana** · kotlin, typescript, cloudflare · private, in daily use
-Operations for a transport business: trips, bills, owner payments, slips with a
-UPI QR. The Android app works with no signal and syncs when it comes back. It
-runs our desk every day.
-
 **Vraya** · rust, python · private
 A PDF editor for Indian scripts. Edits text in the document's own font, and
 turns old-font Hindi, Bengali, Tamil, Malayalam and Telugu PDFs into Unicode.
 
 **sync engine** · kotlin, typescript, cloudflare · being extracted
-The offline sync under Yaana, as its own library: an outbox on the phone, a
-change log in D1, conflicts instead of silent overwrites. Open source soon.
+Offline sync for Android apps on Cloudflare: an outbox on the phone, a change
+log in D1, conflicts instead of silent overwrites. Pulled out of an app I use
+daily. Open source soon.
 
 Earlier, tools for people who run AI agents:
 [deedroll](https://github.com/antharmaya/deedroll) (what an MCP server's code really does) ·
