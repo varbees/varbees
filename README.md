@@ -30,20 +30,20 @@ rust  python  go  pdf internals  ocr
   <img src="https://raw.githubusercontent.com/varbees/varbees/main/assets/s-projects-light.svg" alt="projects" width="100%">
 </picture>
 
-**Vraya** · rust, python · private
+**Vraya** · rust, python · private\
 A PDF editor for Indian scripts. Edits text in the document's own font, and
 turns old-font Hindi, Bengali, Tamil, Malayalam and Telugu PDFs into Unicode.
 
-**sync engine** · kotlin, typescript, cloudflare · being extracted
+**sync engine** · kotlin, typescript, cloudflare · being extracted\
 Offline sync for Android apps on Cloudflare: an outbox on the phone, a change
 log in D1, conflicts instead of silent overwrites. Pulled out of an app I use
 daily. Open source soon.
 
-[**siphon**](https://github.com/antharmaya/siphon) · python, kotlin · open source
+[**siphon**](https://github.com/antharmaya/siphon) · python, kotlin · open source\
 Saves video and image posts from a link: a command line, a button in your
 browser, and an Android app. No account, and the files stay with you.
 
-[**Vectored**](https://antharmaya.com/tools/vectored) · rust, typescript · free, in your browser
+[**Vectored**](https://antharmaya.com/tools/vectored) · rust, typescript · free, in your browser\
 Turns a picture into a clean SVG, or a DXF for a laser cutter, on your own
 device. Nothing is uploaded unless you add your own AI key.
 
