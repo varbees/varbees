@@ -39,11 +39,18 @@ Offline sync for Android apps on Cloudflare: an outbox on the phone, a change
 log in D1, conflicts instead of silent overwrites. Pulled out of an app I use
 daily. Open source soon.
 
+[**siphon**](https://github.com/antharmaya/siphon) · python, kotlin · open source
+Saves video and image posts from a link: a command line, a button in your
+browser, and an Android app. No account, and the files stay with you.
+
+[**Vectored**](https://antharmaya.com/tools/vectored) · rust, typescript · free, in your browser
+Turns a picture into a clean SVG, or a DXF for a laser cutter, on your own
+device. Nothing is uploaded unless you add your own AI key.
+
 Earlier, tools for people who run AI agents:
 [deedroll](https://github.com/antharmaya/deedroll) (what an MCP server's code really does) ·
 [rateguard](https://github.com/varbees/rateguard) (token budgets and loop kills) ·
-[token cost](https://github.com/antharmaya/tokencost) (price a whole agent run) ·
-[siphon](https://github.com/antharmaya/siphon) (one sink for downloads) ·
+[token cost](https://github.com/antharmaya/tokencost) (retired) ·
 [memory bridge](https://github.com/antharmaya/mem-bridge) ·
 [stallwatch](https://github.com/varbees/stallwatch) (archived)
 
