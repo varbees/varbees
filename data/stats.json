@@ -473,8 +473,8 @@
    230,
    99,
    105,
-   48,
-   0,
+   96,
+   32,
    35
   ]
  ],
@@ -528,11 +528,11 @@
    "nov"
   ]
  ],
- "total": 3366,
- "active_days": 182,
- "best_week": 602,
- "current_streak": 70,
- "longest_streak": 70,
+ "total": 3446,
+ "active_days": 183,
+ "best_week": 682,
+ "current_streak": 71,
+ "longest_streak": 71,
  "weekly": [
   14,
   28,
@@ -586,7 +586,7 @@
   207,
   266,
   464,
-  602
+  682
  ],
  "public_repos": 43
 }
