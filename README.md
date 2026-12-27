@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/varbees/varbees/main/assets/hero-harsha-dark.svg">
-  <img src="https://raw.githubusercontent.com/varbees/varbees/main/assets/hero-harsha-light.svg" alt="Harshavardhan Beesabathina. Software that works where work happens. Indian scripts, weak signal, your own device. Built in Tirupati, India." width="100%">
+  <img src="https://raw.githubusercontent.com/varbees/varbees/main/assets/hero-harsha-light.svg" alt="Harshavardhan Beesabathina. Software that works where work happens. Indian scripts, weak signal, your own device." width="100%">
 </picture>
 
 [antharmaya.com](https://antharmaya.com) · [x](https://x.com/varbees) · [linkedin](https://linkedin.com/in/varbees) · [email](mailto:harshavar968@gmail.com)
