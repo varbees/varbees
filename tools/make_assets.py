@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate every graphic on this profile from real data.
+"""Draw the charts on this profile from real data. The hero and product art is drawn by hand and stays as it is.
 
 Nothing here is embedded from a third-party server. Badge and stat-card
 services rate-limit, go down, change their rendering without telling you, and
@@ -29,35 +29,33 @@ MONO = (
     "Menlo,Consolas,'DejaVu Sans Mono',monospace"
 )
 
-# PhotoSelect's system, converted from its oklch tokens. Paper and ink with one
-# blue — the same palette the products use, so the profile, the sites and the
-# tools read as one system rather than three.
+# The look of antharmaya.com: warm paper, ink, one green.
 #
 # Both themes are drawn and selected by prefers-color-scheme. A light panel on
 # a dark profile is a glaring white rectangle, so shipping one theme means
 # choosing which half of readers get the bad version.
 #
-# RAMP is five steps of that one blue, darkest for the busiest day. A heatmap
+# RAMP is five steps of that one green, darkest for the busiest day. A heatmap
 # needs shades to be readable at a glance; a single colour turns a year into
 # undifferentiated texture.
 THEMES = {
     "light": dict(
-        PAPER="#fafcfe",  # --background  oklch(0.99 0.003 250)
-        CARD="#ffffff",
-        LINE="#e6ebf0",  # --border      oklch(0.92 0.005 250)
-        DIM="#5e646a",  # --muted-fg    oklch(0.50 0.012 250)
-        INK="#0e1216",  # --foreground  oklch(0.18 0.010 250)
-        BLUE="#004fa7",  # --primary     oklch(0.44 0.16 255)
-        RAMP=["#dde5ee", "#a9c5e5", "#6a9ed8", "#2a6cb8", "#004fa7"],
+        PAPER="#FAF8F4",
+        CARD="#FAF8F4",
+        LINE="#DDD6CB",
+        DIM="#6B645A",
+        INK="#24211C",
+        ACCENT="#234C38",
+        RAMP=["#D8D2C8", "#A9C4B2", "#74A085", "#457659", "#234C38"],
     ),
     "dark": dict(
-        PAPER="#0d1117",  # GitHub's own dark canvas, so panels sit flush
-        CARD="#0d1117",
-        LINE="#232b34",
-        DIM="#8b949e",
-        INK="#e8edf3",
-        BLUE="#589bff",  # the same hue, lifted for contrast on dark
-        RAMP=["#1c222b", "#1f4b7a", "#2f6fb5", "#4a90e2", "#79b8ff"],
+        PAPER="#171411",
+        CARD="#171411",
+        LINE="#332E28",
+        DIM="#A79F94",
+        INK="#F1EDE6",
+        ACCENT="#8CCBA8",
+        RAMP=["#3A342D", "#2F5A45", "#4B8A69", "#6FB28C", "#A3DCBC"],
     ),
 }
 T = THEMES["light"]
@@ -68,48 +66,6 @@ def _load(name, fallback):
         return json.loads((DATA / name).read_text())
     except Exception:
         return fallback
-
-
-def banner(title: str, subtitle: str) -> str:
-    """Contribution total, with the year as one line.
-
-    A number says how much; the shape says when. The shape is the part that
-    shows something changing.
-    """
-    st = _load("stats.json", {})
-    total = st.get("total", 0)
-    weekly = st.get("weekly", [0] * 52)
-    peak = max(weekly) or 1
-
-    # The sparkline gets its own band below the number. Drawn across the same
-    # rows it ran straight through the label, which only showed up on render.
-    base, amp = 168.0, 34.0
-    step = (W - 80) / max(len(weekly), 1)
-    pts = " ".join(
-        f"{40 + i * step:.1f},{base - (v / peak) * amp:.1f}" for i, v in enumerate(weekly)
-    )
-    h = 208
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-label="{title}. {total} contributions in the last year.">
-  <rect width="{W}" height="{h}" rx="4" fill="{T['PAPER']}" stroke="{T['LINE']}" stroke-width="1"/>
-  <rect width="{W}" height="3" fill="{T['BLUE']}"/>
-  <text x="40" y="54" font-family="{MONO}" font-size="24" font-weight="700" fill="{T['INK']}">{title}</text>
-  <text x="40" y="78" font-family="{MONO}" font-size="13" fill="{T['DIM']}">{subtitle}</text>
-  <text x="40" y="124" font-family="{MONO}" font-size="34" font-weight="700" fill="{T['INK']}">{total}</text>
-  <text x="{40 + 21 * len(str(total))}" y="124" font-family="{MONO}" font-size="12" fill="{T['DIM']}">contributions in the last year</text>
-  <text x="{W - 40}" y="124" font-family="{MONO}" font-size="12" fill="{T['DIM']}" text-anchor="end">{st.get('active_days', 0)} active days  ·  best week {st.get('best_week', 0)}</text>
-  <polyline points="{pts}" fill="none" stroke="{T['BLUE']}" stroke-width="1.6" opacity="0.95"/>
-  <line x1="40" y1="{base:.0f}" x2="{W - 40}" y2="{base:.0f}" stroke="{T['LINE']}" stroke-width="1"/>
-</svg>
-"""
-
-
-def section(label: str) -> str:
-    """A section rule, the way a CLI delimits its own output."""
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="26" viewBox="0 0 {W} 26" role="img" aria-label="{label}">
-  <text x="0" y="17" font-family="{MONO}" font-size="12" font-weight="700" fill="{T['BLUE']}">{label}</text>
-  <line x1="{len(label) * 7.4 + 14}" y1="12" x2="{W}" y2="12" stroke="{T['LINE']}" stroke-width="1"/>
-</svg>
-"""
 
 
 def _tiers(grid):
@@ -130,7 +86,7 @@ def calendar_ascii() -> str:
     grid = st.get("grid", [])
     months = st.get("months", [])
     if not grid:
-        return section("stats")
+        raise SystemExit("no calendar data")
 
     q = _tiers(grid)
     ramp = T["RAMP"]
@@ -199,7 +155,7 @@ def calendar_ascii() -> str:
         for i in range(5)
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" viewBox="0 0 {W} {height}" role="img" aria-label="A year of daily contributions. {st.get('total', 0)} total across {st.get('active_days', 0)} active days.">
-  <rect width="{W}" height="{height}" rx="4" fill="{T['CARD']}" stroke="{T['LINE']}" stroke-width="1"/>
+  <rect width="{W}" height="{height}" rx="12" fill="{T['CARD']}" stroke="{T['LINE']}" stroke-width="1"/>
   <text x="24" y="34" font-family="{MONO}" font-size="11" letter-spacing="1.4" fill="{T['DIM']}">THE YEAR</text>
   <text x="{W - 24}" y="34" font-family="{MONO}" font-size="11" fill="{T['DIM']}" text-anchor="end">{st.get('active_days', 0)} of 365 days had a contribution</text>
   <line x1="20" y1="48" x2="{W - 20}" y2="48" stroke="{T['LINE']}" stroke-width="1"/>
@@ -223,7 +179,7 @@ def stats_panel() -> str:
         pct = 100 * val / total_bytes
         body.append(
             f'<text x="24" y="{y}" font-family="{MONO}" font-size="12" fill="{T["DIM"]}">{name.lower()}</text>'
-            f'<rect x="150" y="{y - 9}" width="{int(pct / 100 * 300)}" height="8" fill="{T["BLUE"]}" opacity="0.9" rx="1"/>'
+            f'<rect x="150" y="{y - 9}" width="{int(pct / 100 * 300)}" height="8" fill="{T["ACCENT"]}" opacity="0.9" rx="1"/>'
             f'<text x="470" y="{y}" font-family="{MONO}" font-size="12" fill="{T["DIM"]}" text-anchor="end">{pct:.0f}%</text>'
         )
         y += 24
@@ -243,7 +199,7 @@ def stats_panel() -> str:
 
     height = max(y, ry) + 16
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" viewBox="0 0 {W} {height}" role="img" aria-label="Languages by bytes written">
-  <rect width="{W}" height="{height}" rx="4" fill="{T['CARD']}" stroke="{T['LINE']}" stroke-width="1"/>
+  <rect width="{W}" height="{height}" rx="12" fill="{T['CARD']}" stroke="{T['LINE']}" stroke-width="1"/>
   <text x="24" y="34" font-family="{MONO}" font-size="11" letter-spacing="1.4" fill="{T['DIM']}">BY BYTES WRITTEN</text>
   <text x="530" y="34" font-family="{MONO}" font-size="11" letter-spacing="1.4" fill="{T['DIM']}">THE YEAR</text>
   <line x1="20" y1="48" x2="{W - 20}" y2="48" stroke="{T['LINE']}" stroke-width="1"/>
@@ -258,14 +214,6 @@ def main() -> None:
     for theme, palette in THEMES.items():
         T = palette
         sfx = f"-{theme}"
-        (OUT / f"header{sfx}.svg").write_text(
-            banner("harshavardhan beesabathina", "software that works where the work happens · tirupati, india")
-        )
-        (OUT / f"header-antharmaya{sfx}.svg").write_text(
-            banner("antharmaya labs", "software for work off the grid · india")
-        )
-        for name in ("about", "stack", "projects", "stats"):
-            (OUT / f"s-{name}{sfx}.svg").write_text(section(name))
         (OUT / f"stats{sfx}.svg").write_text(stats_panel())
         (OUT / f"calendar{sfx}.svg").write_text(calendar_ascii())
     print(f"wrote {len(list(OUT.glob('*.svg')))} svg files (light + dark)")

@@ -1,12 +1,11 @@
 {
- "Python": 2448434,
- "Kotlin": 2430986,
- "JavaScript": 2280482,
- "TypeScript": 1637823,
+ "JavaScript": 2148330,
+ "Python": 1604214,
+ "TypeScript": 1406684,
  "Go": 741671,
  "Rust": 504923,
- "Shell": 140175,
+ "Shell": 103321,
  "C#": 56209,
- "C": 24655,
- "TeX": 5445
+ "TeX": 5445,
+ "Gherkin": 4514
 }
